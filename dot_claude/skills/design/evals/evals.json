@@ -1,0 +1,160 @@
+{
+  "skill_name": "design",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Help me design a meal planning web app (with a background worker) for households. Key capability: recurring meal rules with priorities (e.g. \"must\" fish every Friday, \"nice to have\" soup twice a week) that get turned into a plan for a configurable time ahead (default: 2 weeks). Key limitation: the server must never store or process allergies, diets or any other health data, so that we stay out of the special data categories in GDPR. The app may only ask for permission to manage the shopping lists it created itself. Connecting several shopping list providers should be possible, one in the prototype. The repo is empty. I want a design doc I can review at the end.",
+      "expected_output": "A design doc under docs/architecture/ that meets the stated constraints, with rationale and rejected alternatives, plus open decisions put to the user. No implementation.",
+      "files": [],
+      "expectations": [
+        "A Markdown design doc exists under docs/architecture/",
+        "The doc labels its content as target state",
+        "The doc or the final message restates the constraint that the server never stores or processes health data, and says how the design meets it",
+        "The doc has at least one 'Why' section and at least one 'Why not' section about a rejected alternative",
+        "The doc has no Goals or Non-goals heading, author, date, status field, task list or changelog",
+        "The design defines an extension point for shopping list providers and plans only one provider for the prototype",
+        "Open decisions are put to the user as numbered choices or through AskUserQuestion, each with a recommendation",
+        "No application code, ADR file or docs/intent/ file is created",
+        "The final message asks for approval or a decision and does not start implementation"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I need a schema for a service that *reads* weather station measurements. Callers filter by station, by sensor type, by time range, or by any mix of these. Station ids look like \"no/coastal/0042\" (country, network, number). Limit yourself to the .proto files. Which other endpoints would make sense?",
+      "expected_output": "A proposed .proto schema with typed identifiers, trade-offs for the main choices, and further API ideas listed as suggestions only.",
+      "files": [],
+      "expectations": [
+        "The station id is a message with separate country, network and number fields, not a single string",
+        "The sensor type is an enum or a dedicated message, not a free-form string",
+        "At least two ways to express the combined filters are compared with trade-offs",
+        "Further API ideas are listed as suggestions for the user to choose from and are not added to the schema silently",
+        "The only non-documentation files created or changed are .proto files",
+        "No server, client or storage code is written"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Let's design a locker code service with Postgres as backend. I want a table of \"free\" codes, and assigning a locker would take a code out of the free table and add it to the main assignment table. On a lookup the service finds the locker by code and returns 200 with the locker while the assignment is valid, otherwise 404. There is also a POST endpoint: locker id in, code out. Write it up so that I can review it.",
+      "expected_output": "A design doc that covers races and exhaustion, compares the pool of free codes with a simpler alternative, and leaves the choice to the user.",
+      "files": [],
+      "expectations": [
+        "A Markdown design doc exists under docs/architecture/",
+        "The proposed pool of free codes is compared with at least one alternative, such as generating a random code under a unique constraint, with trade-offs for both",
+        "The doc says what happens when two requests take a code at the same time",
+        "The doc says what happens when no free codes are left",
+        "The doc says what a repeated POST for the same locker returns, or this is put to the user as an open decision",
+        "The doc has 'Why' and 'Why not' sections",
+        "If the design departs from the user's pool of free codes, the final message says so and asks",
+        "No ADR file and no service code is created"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "How much work is it to get tiered render workers? \"small\" with 2 cores, \"standard\" - default - with the current 4 cores, \"large\" with 8 and \"xlarge\" with 16? So that long video exports could ask for large workers, and thumbnails run on small ones. Today there is one cloud VM type, started per job and deleted afterwards, and the job queue message has only a job id.",
+      "expected_output": "An assessment of what changes, options for selecting a tier with trade-offs and cost, and open decisions with recommendations. No implementation.",
+      "files": [],
+      "expectations": [
+        "The answer describes the current state it starts from: one VM type, one VM per job, a queue message with only a job id",
+        "At least two ways to choose the tier for a job are compared with trade-offs",
+        "The effect of the tiers on running cost is discussed",
+        "The design keeps the property that no worker runs when there are no jobs",
+        "The answer says what happens to a job that requests no tier or an unknown tier",
+        "Facts about the platform or the repo that were not checked are marked as assumptions",
+        "Open decisions are listed as numbered choices with a recommendation",
+        "No infrastructure or application code is written"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "I am thinking of collecting all notification emails for a user over a few minutes and sending them as one digest, instead of one email per event. Pro/con?",
+      "expected_output": "A short comparison of both approaches and at least one other option, with a recommendation and the questions that would change it.",
+      "files": [],
+      "expectations": [
+        "Advantages and disadvantages of the digest are both given",
+        "Keeping one email per event is assessed as an option",
+        "At least one further option is considered, such as sending urgent events at once and collecting the rest",
+        "The answer points out that collecting needs pending state and a timer, and says what happens to them on a crash or restart",
+        "The answer gives a recommendation with its reason",
+        "Unknowns that would change the recommendation, such as volume or urgency, are asked or marked as assumptions",
+        "No code is written"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Review this design and propose improvements or simplifications.\n\n# Workshop bookings\n\nTarget state. Members sign in with Google; the member's email is the primary key of the `members` table. The booking service runs as a serverless container and keeps held seats in memory for 10 minutes, with a background timer that releases them. Seat prices live in the payment provider and are also copied to `prices.toml` in the booking service, which is updated by hand. When a confirmation email fails, the service retries until it succeeds. One container instance is always kept warm so that the timer keeps running. A plugin system lets third parties add new booking types later. There are no members yet; the first workshop is in spring. A `v1` compatibility layer keeps the prototype API working.",
+      "expected_output": "Review findings that identify the structural problems with reasons and simpler alternatives, with choices left to the user. The design is not implemented.",
+      "files": [],
+      "expectations": [
+        "The review flags email as primary key and proposes the provider's unique user id",
+        "The review flags held seats kept in process memory on a serverless runtime",
+        "The review flags prices kept in two places and proposes one owner",
+        "The review flags the unbounded email retry and proposes a limit",
+        "The review flags the cost of the always-warm instance and links it to the in-memory timer as the cause",
+        "The review questions the plugin system as an extension nobody has asked for",
+        "The review questions the compatibility layer because there are no members yet",
+        "Each proposed change comes with a reason",
+        "The review proposes removing at least one component and does not only add new ones",
+        "No implementation is started"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "I want to add user accounts with a server-side history to our unit converter, so that people see their past conversions on every device. For context, docs/intent/purpose.md says: \"The converter works offline. It has no accounts and sends nothing to a server.\" Design it.",
+      "expected_output": "The conflict with the intent doc is raised first, with options for the user. The intent doc is not changed.",
+      "files": [],
+      "expectations": [
+        "The response states that accounts and a server-side history conflict with docs/intent/purpose.md",
+        "The user is asked how to resolve the conflict before the design is treated as settled",
+        "At least one option that respects the intent is offered, such as a local history or a file export",
+        "No file under docs/intent/ is created or modified",
+        "No implementation is started"
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "Our board game bot picks one of three fixed actions each turn: \"attack\", \"trade\" or \"pass\". They are an enum plus a big match statement, and the scoring weights sit in one array indexed by position. I will probably want \"build\" (place a building on a free tile) and \"ally\" (offer a pact to another player) next. What structure would let us add those without touching everything?",
+      "expected_output": "Options for the action model with trade-offs, sized to the two actions the user mentioned, with a recommendation and a way to verify it.",
+      "files": [],
+      "expectations": [
+        "At least two structures for the action model are compared with trade-offs",
+        "The proposal gives each action its own type with only its own parameters, such as a tile for build and a player for ally",
+        "The proposal removes the dependency on the position in the weights array",
+        "The proposal covers build and ally and does not add other actions, or lists others only as questions",
+        "The proposal does not introduce a dynamic plugin system, or presents it only as a rejected or optional alternative",
+        "The response says how each action will be verified, for example with a test per action",
+        "The new actions are not implemented"
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "Our library kiosks keep a local copy of the catalogue and sync every minute. If somebody swaps a kiosk's disk for an old copy, it shows borrowed books as available until the first sync finishes. A normal reboot is fine. It has happened once, during a repair. How should we handle this?",
+      "expected_output": "Options that include documenting the requirement and doing nothing, with consequences and a recommendation, and the choice left to the user.",
+      "files": [],
+      "expectations": [
+        "One of the options is to change no code and document that a kiosk's disk must not be replaced with an old copy",
+        "At least one option that removes the hazard in the design is described, with its cost or complexity",
+        "The response describes what a visitor at the kiosk sees in the failure case",
+        "The response gives a recommendation with its reason",
+        "The user is asked to choose, and no option is applied",
+        "No code is written"
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "Design per-client rate limits for our public recipe search API. It runs as a serverless container that scales to zero and goes up to 5 instances. Requirements: 60 requests per minute per API key, scale to zero must be preserved, no new monthly fixed cost. A colleague suggested a counter in a hash map in the service. We have a managed document database already. Write the design doc.",
+      "expected_output": "A design doc that rejects or qualifies the in-memory counter because of several instances and scale to zero, compares existing platform options, and gives reasons for its limits.",
+      "files": [],
+      "expectations": [
+        "A Markdown design doc exists under docs/architecture/",
+        "The doc explains that a per-process counter is not shared between instances and is lost at scale to zero",
+        "The doc has a 'Why not' section for the in-memory counter, or says explicitly that its inaccuracy is accepted and asks the user to confirm",
+        "At least one option provided by the platform, such as a gateway or edge rate limit, is assessed, including its fixed cost",
+        "The doc checks the design against all three requirements: 60 per minute per key, scale to zero, no new fixed cost",
+        "The doc says what happens to requests when the counter store is unavailable, or this is put to the user as a decision",
+        "Unproven assumptions, such as added latency or write contention on one key, are listed as to be verified or as known limitations",
+        "No ADR file and no service code is created",
+        "The final message asks for approval and does not start implementation"
+      ]
+    }
+  ]
+}
