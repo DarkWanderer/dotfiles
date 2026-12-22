@@ -1,0 +1,6 @@
+{{- if eq .chezmoi.os "darwin" -}}
+{{ template "git-user-email" . }} ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICiDRh7neJrRk9snoCGRVqyzQKBs+xW6X4J2xXPj1pVr
+{{- else -}}
+{{ template "git-user-email" . }} ecdsa-sha2-nistp521 AAAAE2VjZHNhLXNoYTItbmlzdHA1MjEAAAAIbmlzdHA1MjEAAACFBAEwmt+G9Y3YIlW00VdIlYgSASUSYEy3/TJAHhHo6HQ6p1s6B998zS8NBAi8h2Kj7usCtzK+ISViLG/gI7EeN+Q+0gAq6oCKT0heq8E63Xc4x0Rq7WZVWPCJeVTTyttviymt+eDiNXrhZ5Vtb1hnBObuzC2OZAh+F2cd68BZp6zss1+y4g==
+{{ template "git-user-email" . }} ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOg3RDN20T7FldjkTMp1hT9HGMsQ3sFvxrEv0++K2fkG
+{{- end }}

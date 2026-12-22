@@ -1,0 +1,14 @@
+name: rafn
+# renovate: datasource=github-releases depName=voron-software/rafn extractVersion=^v(?<version>.*)$
+version: "0.2.0"
+brew: voron-software/tap/rafn
+winget: VoronSoftware.Rafn
+github:
+  repo: voron-software/rafn
+  assets:
+    linux-amd64: rafn-x86_64-unknown-linux-gnu.tar.gz
+    linux-arm64: rafn-aarch64-unknown-linux-gnu.tar.gz
+    darwin-amd64: rafn-x86_64-apple-darwin.tar.gz
+    darwin-arm64: rafn-aarch64-apple-darwin.tar.gz
+    windows-amd64: rafn-x86_64-pc-windows-msvc.zip
+  bin: rafn

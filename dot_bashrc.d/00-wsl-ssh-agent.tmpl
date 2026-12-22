@@ -1,0 +1,4 @@
+{{- if and (eq .chezmoi.os "linux") (.chezmoi.kernel.osrelease | lower | contains "microsoft") -}}
+# Configure ssh forwarding using systemd unit
+export SSH_AUTH_SOCK=/run/user/$(id -u)/ssh-agent.sock
+{{ end -}}

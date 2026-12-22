@@ -1,0 +1,13 @@
+{{- if and (eq .chezmoi.os "linux") (.chezmoi.kernel.osrelease | lower | contains "microsoft") -}}
+#!/bin/sh
+set -eu
+# hash of the unit files' source, so chezmoi reruns this script whenever
+# either unit changes (chezmoi only reruns run_onchange_ scripts when their
+# own rendered content changes, not when files they merely reference change).
+# hash: {{ printf "%s%s" (include "dot_config/systemd/user/ssh-agent-relay.socket.tmpl") (include "dot_config/systemd/user/ssh-agent-relay@.service.tmpl") | sha256sum }}
+
+command -v systemctl >/dev/null 2>&1 || exit 0
+
+systemctl --user daemon-reload
+systemctl --user enable --now ssh-agent-relay.socket
+{{ end -}}

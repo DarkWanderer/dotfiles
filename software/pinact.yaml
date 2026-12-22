@@ -1,0 +1,11 @@
+name: pinact
+# renovate: datasource=github-releases depName=suzuki-shunsuke/pinact extractVersion=^v(?<version>.*)$
+version: "5.0.2"
+brew: pinact
+winget: suzuki-shunsuke.pinact
+github:
+  repo: suzuki-shunsuke/pinact
+  assets:
+    linux-amd64: pinact_linux_amd64.tar.gz
+  bin: pinact
+go: github.com/suzuki-shunsuke/pinact/v5/cmd/pinact

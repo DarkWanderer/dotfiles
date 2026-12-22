@@ -1,0 +1,13 @@
+{{- if and (eq .chezmoi.os "linux") (.chezmoi.kernel.osrelease | lower | contains "microsoft") -}}
+[Unit]
+Description=Codex remote control
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=%h/.local/bin/codex remote-control start
+ExecStop=%h/.local/bin/codex remote-control stop
+
+[Install]
+WantedBy=default.target
+{{ end -}}

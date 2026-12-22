@@ -1,0 +1,9 @@
+# Hosts live in untracked per-machine files because this repo is public.
+# Must precede any Host block, or it would only apply to that host.
+Include ~/.ssh/config.d/*
+
+Host *
+  AddKeysToAgent yes
+{{- if eq .chezmoi.os "darwin" }}
+  UseKeychain yes
+{{- end }}

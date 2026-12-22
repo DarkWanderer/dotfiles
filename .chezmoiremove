@@ -1,0 +1,34 @@
+# Targets deleted from the source state; chezmoi does not remove deployed
+# copies on its own, so list them here. Entries are permanent removals:
+# chezmoi will delete these targets on every apply.
+.bashrc.d/00-wsl-socat
+.bashrc.d/02-cargo-path
+.bashrc.d/03-npm-path
+.bashrc.d/04-bin-path
+.bashrc.d/05-local-bin-path
+.bashrc.d/06-disable-telemetry
+.bashrc.d/08-go-bin-path
+.bashrc.d/09-claude-agent-teams
+.bashrc.d/11-claude-disable-todo
+.bashrc.d/10-claude-disable-auto-thinking
+.claude/AGENTS.md
+.claude/commands/create-agent.md
+.claude/commands/next-todo.md
+.claude/commands/plan-jira.md
+.claude/commands/project-annotate.md
+.claude/commands
+.claude/hooks/claude-to-agents.sh
+.claude/hooks/format-after-edit.sh
+.claude/skills/bd-work/SKILL.md
+.claude/skills/bd-work/scripts/pr-signals.py
+.claude/skills/bd-work/scripts
+.claude/skills/bd-work
+.claude/skills/bench/SKILL.md
+.claude/skills/bench
+.claude/skills/pr
+.claude/skills/review-respond/SKILL.md
+.claude/skills/review-respond
+.config/systemd/user/ssh-agent-relay.service
+.gemini/settings.json
+.codex/packages/standalone
+.local/bin/codex-code-mode-host

@@ -1,0 +1,10 @@
+name: actionlint
+# renovate: datasource=github-releases depName=rhysd/actionlint extractVersion=^v(?<version>.*)$
+version: "1.7.12"
+brew: actionlint
+github:
+  repo: rhysd/actionlint
+  assets:
+    linux-amd64: actionlint_{version}_linux_amd64.tar.gz
+  bin: actionlint
+go: github.com/rhysd/actionlint/cmd/actionlint

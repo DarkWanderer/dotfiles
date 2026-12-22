@@ -1,0 +1,3 @@
+#!/bin/sh
+
+exec clang -fuse-ld=mold "$@"

@@ -1,0 +1,38 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "command": "~/.claude/hooks/format-after-edit.py",
+            "commandWindows": "python \"%USERPROFILE%\\.claude\\hooks\\format-after-edit.py\"",
+            "type": "command"
+          }
+        ],
+        "matcher": "Edit|Write"
+      },
+      {
+        "hooks": [
+          {
+            "command": "~/.claude/hooks/docs-lint.py",
+            "commandWindows": "python \"%USERPROFILE%\\.claude\\hooks\\docs-lint.py\"",
+            "type": "command"
+          }
+        ],
+        "matcher": "Edit|Write"
+      }
+    ],
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "command": "~/.claude/hooks/intent-guard.py",
+            "commandWindows": "python \"%USERPROFILE%\\.claude\\hooks\\intent-guard.py\"",
+            "type": "command"
+          }
+        ],
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit"
+      }
+    ]
+  }
+}

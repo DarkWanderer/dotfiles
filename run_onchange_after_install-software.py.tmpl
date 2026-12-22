@@ -1,0 +1,20 @@
+#!/usr/bin/env python3
+{{- $manifests := list }}
+{{- range (joinPath .chezmoi.sourceDir "software/*.yaml" | glob) }}
+{{-   $manifests = append $manifests (include . | fromYaml) }}
+{{- end }}
+# chezmoi reruns this script only when its rendered content changes. The
+# manifests are embedded below; the hash covers the installer, and the date
+# reruns it daily so manifests tracking the latest release pick up new ones.
+# installer: {{ include "software/installer.py" | sha256sum }}
+# date: {{ now | date "2006-01-02" }}
+import json
+import sys
+
+# Keep the chezmoi source directory free of __pycache__.
+sys.dont_write_bytecode = True
+sys.path.insert(0, {{ joinPath .chezmoi.sourceDir "software" | toJson }})
+import installer  # noqa: E402
+
+# Double-encoded: a JSON string literal is also a valid Python string literal.
+sys.exit(installer.main(json.loads({{ $manifests | toJson | toJson }})))

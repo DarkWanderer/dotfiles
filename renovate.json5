@@ -1,0 +1,21 @@
+{
+  $schema: 'https://docs.renovatebot.com/renovate-schema.json',
+  extends: [
+    'github>voron-software/.github:renovate.json5',
+  ],
+  // Mirrors the npmrc `min-release-age=7` supply-chain cooldown. The org
+  // preset already sets internalChecksFilter='strict', so releases younger
+  // than this are held back rather than merely flagged.
+  minimumReleaseAge: '7 days',
+  customManagers: [
+    {
+      customType: 'regex',
+      managerFilePatterns: [
+        '/^software/[^/]+\\.yaml$/',
+      ],
+      matchStrings: [
+        '# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)(?: extractVersion=(?<extractVersion>\\S+))?\\s*\\nversion: "(?<currentValue>[^"]+)"',
+      ],
+    },
+  ],
+}

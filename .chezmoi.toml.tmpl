@@ -1,0 +1,10 @@
+# Kept out of the repo because it is public and the address differs per machine.
+[data]
+email = {{ promptStringOnce . "email" "Git email" | quote }}
+
+# Compare JSON semantically in `chezmoi diff`/`merge`: Claude Code rewrites
+# settings.json with nondeterministic key order, creating phantom diffs.
+[[textconv]]
+pattern = "**/*.json"
+command = "jq"
+args = ["--sort-keys", "."]

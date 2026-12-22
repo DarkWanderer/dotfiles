@@ -1,0 +1,8 @@
+# Prepend the CUDA toolkit to PATH (ahead of 02-path's entries so its nvcc wins).
+# Only present on GPU hosts, and this file is also sourced by zsh on macOS,
+# hence the directory check. Skips if already present so re-sourcing is safe.
+case ":$PATH:" in
+  *":/usr/local/cuda/bin:"*) ;;
+  *) if [ -d /usr/local/cuda/bin ]; then PATH="/usr/local/cuda/bin:$PATH"; fi ;;
+esac
+export PATH

@@ -1,0 +1,15 @@
+name: codex
+# Unpinned on purpose: Codex releases near-daily, so track latest instead of a Renovate bump.
+version: latest
+brew: codex
+winget: OpenAI.Codex
+github:
+  repo: openai/codex
+  tag: rust-v{version}
+  # .tar.gz rather than the smaller .tar.zst: Python reads zstd only from 3.14.
+  assets:
+    linux-amd64: codex-package-x86_64-unknown-linux-musl.tar.gz
+  # The package ships helper binaries next to codex, so keep the whole tree.
+  tree: true
+  bin:
+    codex: bin/codex

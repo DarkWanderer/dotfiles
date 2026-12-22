@@ -1,0 +1,10 @@
+# Prepend user tool directories to PATH, skipping ones already present.
+# ":$PATH:" wrapping makes the match work for first/middle/last entries alike.
+for dir in "$HOME/.cargo/bin" "$HOME/.npm/bin" "$HOME/bin" "$HOME/.local/bin" "$HOME/go/bin"; do
+  case ":$PATH:" in
+    *":$dir:"*) ;;
+    *) PATH="$dir:$PATH" ;;
+  esac
+done
+unset dir
+export PATH

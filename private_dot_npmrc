@@ -1,0 +1,58 @@
+; ============================================================
+;  Hardened global ~/.npmrc
+;  Managed by chezmoi (source name: private_dot_npmrc)
+;  Requires npm >= 11.15.0  (check: npm --version)
+;    - min-release-age  shipped in 11.10.0
+;    - allow-git        shipped in 11.15.0
+;  IMPORTANT: keep this file SECRET-FREE so it can sync to every
+;  machine safely.
+; ============================================================
+
+; --- Supply-chain hardening (the three that matter) ---
+
+; 1. Never run install-time lifecycle scripts (pre/post-install).
+;    This is the single biggest lever: most npm malware executes
+;    here, without you ever importing the package.
+;    TRADE-OFF: native modules (sharp, esbuild, better-sqlite3,
+;    anything using node-gyp) won't build on install. Re-run a
+;    build for a package you trust with:
+;        npm rebuild <pkg> --foreground-scripts
+;    or do a one-off install allowing scripts:
+;        npm install <pkg> --ignore-scripts=false
+ignore-scripts=true
+
+; 2. Release-age cooldown (in DAYS). Malicious versions are almost
+;    always caught and yanked within hours-to-days, so a delay
+;    filters out the smash-and-grab attacks. 7 days blocks the large
+;    majority of recent incidents. Bump to 14/30 for more safety,
+;    lower it for less friction. Override for an urgent patch with:
+;        npm install <pkg> --min-release-age=0
+min-release-age=7
+
+; 3. Block git/tarball dependencies, which bypass the registry AND
+;    the cooldown above. Use 'none' to block all of them; switch to
+;    'root' if you legitimately install git deps in your own projects
+;    but want to block them transitively.
+allow-git=none
+
+; 4. Pin the registry explicitly so a stray env var or inherited
+;    config can't silently redirect installs to a mirror.
+registry=https://registry.npmjs.org/
+
+; --- Reproducibility / reduce surprise drift ---
+
+; Write exact versions (1.2.3) instead of caret ranges (^1.2.3)
+; when you `npm install <pkg> --save`.
+save-exact=true
+
+; Always maintain a lockfile.
+package-lock=true
+
+; Refuse to install if a package declares an incompatible engine.
+engine-strict=true
+
+; --- Quiet (cosmetic, not security) ---
+fund=false
+
+; Convenience: install global packages here by default
+prefix=~/.npm

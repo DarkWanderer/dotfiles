@@ -1,0 +1,22 @@
+{{ if eq .chezmoi.os "darwin" -}}
+# Homebrew-provided toolchains not covered by ~/.bashrc.d PATH setup;
+# skip entries already present so nested shells don't accumulate duplicates
+for dir in \
+  "$HOME/.rustup/toolchains/stable-aarch64-apple-darwin/bin" \
+  /opt/homebrew/opt/node@22/bin \
+  /opt/homebrew/share/google-cloud-sdk/bin \
+  /opt/homebrew/opt/go/libexec/bin; do
+  case ":$PATH:" in
+    *":$dir:"*) ;;
+    *) PATH="$dir:$PATH" ;;
+  esac
+done
+unset dir
+export PATH
+{{ end -}}
+
+# Shared environment snippets, also sourced by bash on Linux
+for f in "$HOME"/.bashrc.d/*(N); do
+  source "$f"
+done
+unset f

@@ -1,0 +1,9 @@
+{{- if and (eq .chezmoi.os "linux") (.chezmoi.kernel.osrelease | lower | contains "microsoft") -}}
+#!/bin/sh
+set -eu
+# Chezmoi tracks this script's rendered content, so include the unit's hash.
+# hash: {{ include "dot_config/systemd/user/codex-remote-control.service.tmpl" | sha256sum }}
+
+systemctl --user daemon-reload
+systemctl --user enable codex-remote-control.service
+{{ end -}}

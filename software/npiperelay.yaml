@@ -1,0 +1,10 @@
+name: npiperelay
+# A Windows binary that WSL calls to reach the Windows ssh-agent pipe.
+platforms: [wsl]
+# renovate: datasource=github-releases depName=jstarks/npiperelay extractVersion=^v(?<version>.*)$
+version: "0.1.0"
+github:
+  repo: jstarks/npiperelay
+  assets:
+    linux-amd64: npiperelay_windows_amd64.zip
+  bin: npiperelay.exe

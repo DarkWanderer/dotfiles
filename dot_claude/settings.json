@@ -1,0 +1,219 @@
+{
+  "agentPushNotifEnabled": true,
+  "alwaysThinkingEnabled": true,
+  "autoCompactEnabled": true,
+  "autoContinueAtUsageLimit": true,
+  "autoUpdatesChannel": "latest",
+  "editorMode": "normal",
+  "enabledPlugins": {
+    "clangd-lsp@claude-plugins-official": true,
+    "claude-code-setup@claude-plugins-official": true,
+    "claude-md-management@claude-plugins-official": true,
+    "cloudflare@cloudflare": true,
+    "code-review@claude-plugins-official": true,
+    "code-simplifier@claude-plugins-official": true,
+    "csharp-lsp@claude-plugins-official": true,
+    "gopls-lsp@claude-plugins-official": true,
+    "rust-analyzer-lsp@claude-plugins-official": true,
+    "skill-creator@claude-plugins-official": true
+  },
+  "env": {
+    "CLAUDE_CODE_ENABLE_TELEMETRY": "1",
+    "OTEL_EXPORTER_OTLP_ENDPOINT": "http://127.0.0.1:4318",
+    "OTEL_EXPORTER_OTLP_PROTOCOL": "http/protobuf",
+    "OTEL_LOGS_EXPORTER": "otlp",
+    "OTEL_METRICS_EXPORTER": "otlp"
+  },
+  "extraKnownMarketplaces": {
+    "cloudflare": {
+      "source": {
+        "repo": "cloudflare/skills",
+        "source": "github"
+      }
+    }
+  },
+  "feedbackDrafts": "quiet",
+  "fileCheckpointingEnabled": false,
+  "hooks": {
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "command": "~/.claude/hooks/format-after-edit.py",
+            "type": "command"
+          }
+        ],
+        "matcher": "Edit|Write"
+      },
+      {
+        "hooks": [
+          {
+            "command": "~/.claude/hooks/claude-to-agents.py",
+            "type": "command"
+          },
+          {
+            "command": "~/.claude/hooks/claudisms-check.py",
+            "type": "command"
+          },
+          {
+            "command": "~/.claude/hooks/docs-lint.py",
+            "type": "command"
+          }
+        ],
+        "matcher": "Edit|Write"
+      }
+    ],
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "command": "~/.claude/hooks/intent-guard.py",
+            "type": "command"
+          }
+        ],
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit"
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "command": "~/.claude/hooks/sort-settings.py",
+            "type": "command"
+          }
+        ]
+      }
+    ]
+  },
+  "inputNeededNotifEnabled": true,
+  "modelSettings": {
+    "claude-fable-5": {
+      "effortLevel": "medium"
+    },
+    "claude-fable-5-1": {
+      "effortLevel": "medium"
+    },
+    "claude-opus-5-5": {
+      "effortLevel": "medium"
+    },
+    "claude-sonnet-5": {
+      "effortLevel": "xhigh"
+    },
+    "claude-sonnet-5-5": {
+      "effortLevel": "xhigh"
+    }
+  },
+  "outputStyle": "Concise",
+  "permissions": {
+    "allow": [
+      "Bash(actionlint:*)",
+      "Bash(benchstat:*)",
+      "Bash(buf:*)",
+      "Bash(cargo:*)",
+      "Bash(cat:*)",
+      "Bash(docker:*)",
+      "Bash(dotnet:*)",
+      "Bash(find:*)",
+      "Bash(gcloud auth list:*)",
+      "Bash(gcloud organizations get-iam-policy:*)",
+      "Bash(gcloud organizations list:*)",
+      "Bash(gcloud projects list:*)",
+      "Bash(gh api graphql:*)",
+      "Bash(gh issue:*)",
+      "Bash(gh pr:*)",
+      "Bash(gh repo view:*)",
+      "Bash(gh run:*)",
+      "Bash(git:*)",
+      "Bash(go:*)",
+      "Bash(gofmt:*)",
+      "Bash(gotestsum:*)",
+      "Bash(grep:*)",
+      "Bash(jsonnet:*)",
+      "Bash(jsonnetfmt:*)",
+      "Bash(kubectl describe:*)",
+      "Bash(kubectl get:*)",
+      "Bash(kubectl logs:*)",
+      "Bash(ls:*)",
+      "Bash(make build:*)",
+      "Bash(make clean:*)",
+      "Bash(make lint:*)",
+      "Bash(make test-coverage:*)",
+      "Bash(make test:*)",
+      "Bash(mkdir:*)",
+      "Bash(mv:*)",
+      "Bash(parquet-concat:*)",
+      "Bash(parquet-fromcsv:*)",
+      "Bash(parquet-index:*)",
+      "Bash(parquet-layout:*)",
+      "Bash(parquet-read:*)",
+      "Bash(parquet-rewrite:*)",
+      "Bash(parquet-rowcount:*)",
+      "Bash(parquet-schema:*)",
+      "Bash(parquet-show-bloom-filter:*)",
+      "Bash(pinact:*)",
+      "Bash(protoc:*)",
+      "Bash(RUST_BACKTRACE=0 cargo:*)",
+      "Bash(RUST_BACKTRACE=1 cargo:*)",
+      "Bash(rustc:*)",
+      "Bash(sed:*)",
+      "Bash(shellcheck:*)",
+      "Bash(sort:*)",
+      "Bash(tail:*)",
+      "Bash(tee /tmp/*)",
+      "Bash(terraform fmt:*)",
+      "Bash(terraform init:*)",
+      "Bash(terraform validate:*)",
+      "Bash(tofu fmt:*)",
+      "Bash(tofu init:*)",
+      "Bash(tofu validate:*)",
+      "Bash(tree:*)",
+      "Bash(typst:*)",
+      "Bash(wc:*)",
+      "mcp__ide__getDiagnostics",
+      "Read(~/.cargo/registry/src/**)",
+      "WebFetch(domain:arrow.apache.org)",
+      "WebFetch(domain:datafusion.apache.org)",
+      "WebFetch(domain:docs.rs)",
+      "WebSearch"
+    ],
+    "ask": [
+      "Bash(buf push:*)",
+      "Bash(cargo publish:*)",
+      "Bash(gh pr comment:*)",
+      "Bash(go install:*)",
+      "Bash(kubectl delete:*)",
+      "Bash(terraform apply:*)",
+      "Bash(tofu apply:*)"
+    ],
+    "defaultMode": "auto",
+    "deny": [
+      "Bash(gcloud auth application-default print-access-token:*)",
+      "Bash(gcloud auth print-access-token:*)",
+      "Bash(reboot:*)",
+      "Bash(shutdown:*)",
+      "Bash(sudo:*)"
+    ]
+  },
+  "pluginConfigs": {
+    "cc-plugin-agents-md@builtin": {
+      "options": {
+        "instructionFiles": "claude-md-or-agents-md"
+      }
+    }
+  },
+  "preferredNotifChannel": "auto",
+  "promptSuggestionEnabled": false,
+  "remoteControlAtStartup": true,
+  "showClearContextOnPlanAccept": true,
+  "skipAutoPermissionPrompt": true,
+  "skipWorkflowUsageWarning": true,
+  "statusLine": {
+    "command": "~/.claude/statusline-command.py",
+    "type": "command"
+  },
+  "switchModelsOnFlag": true,
+  "teammateMode": "auto",
+  "timeFormat": "24-hour",
+  "tui": "fullscreen",
+  "useAutoModeDuringPlan": true
+}

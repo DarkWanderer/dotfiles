@@ -1,0 +1,13 @@
+name: gitleaks
+# renovate: datasource=github-releases depName=gitleaks/gitleaks extractVersion=^v(?<version>.*)$
+version: "8.30.1"
+github:
+  repo: gitleaks/gitleaks
+  assets:
+    linux-amd64: gitleaks_{version}_linux_x64.tar.gz
+    linux-arm64: gitleaks_{version}_linux_arm64.tar.gz
+    darwin-amd64: gitleaks_{version}_darwin_x64.tar.gz
+    darwin-arm64: gitleaks_{version}_darwin_arm64.tar.gz
+    windows-amd64: gitleaks_{version}_windows_x64.zip
+    windows-arm64: gitleaks_{version}_windows_arm64.zip
+  bin: gitleaks

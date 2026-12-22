@@ -1,0 +1,6 @@
+{{- include "dot_claude/CLAUDE.md" }}
+## Model routing (Codex)
+
+- The top-level session orchestrates and validates; it does not write implementation code itself.
+- Delegate implementation to the `worker` subagent, which is configured to run on the coding model.
+- Never spawn a subagent on the orchestrator's own model for coding.

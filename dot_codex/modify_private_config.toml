@@ -1,0 +1,84 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- /*
+Manage private Codex OTEL and subagent settings without owning Codex's mutable
+state.
+
+This is a modify-template rather than a shebang script because Windows ignores
+shebangs: chezmoi picks an interpreter from the temp file's extension (.toml),
+finds none, and fails with "%1 is not a valid Win32 application". A template
+needs no interpreter on any OS.
+
+Each marked block is replaced, or appended when its key is not configured yet.
+Any failure aborts before output, so a broken Codex config is never written.
+
+The subagents block is a [features.multi_agent_v2] sub-table rather than a key
+in [features]: Codex writes its own [features] table into this file and TOML
+forbids defining it twice.
+*/ -}}
+{{- $blocks := list
+    (dict "name" "OpenTelemetry" "path" (list "otel") "body" `[otel]
+environment = "local"
+log_user_prompt = false
+
+[otel.tool_result]
+max_bytes = 0
+
+[otel.exporter."otlp-http"]
+endpoint = "http://127.0.0.1:4318/v1/logs"
+protocol = "binary"
+
+[otel.trace_exporter."otlp-http"]
+endpoint = "http://127.0.0.1:4318/v1/traces"
+protocol = "binary"
+
+[otel.metrics_exporter."otlp-http"]
+endpoint = "http://127.0.0.1:4318/v1/metrics"
+protocol = "binary"`)
+    (dict "name" "subagents" "path" (list "features" "multi_agent_v2") "body" `[features.multi_agent_v2]
+enabled = true`)
+-}}
+{{- $cur := .chezmoi.stdin -}}
+{{- /* Validate every block's markers before rewriting any, so the error never depends on block order. */ -}}
+{{- range $b := $blocks -}}
+{{-   $starts := regexFindAll (regexQuoteMeta (printf "# BEGIN chezmoi-managed Codex %s" $b.name)) $cur -1 | len -}}
+{{-   $ends := regexFindAll (regexQuoteMeta (printf "# END chezmoi-managed Codex %s" $b.name)) $cur -1 | len -}}
+{{-   if or (ne $starts $ends) (gt $starts 1) -}}
+{{-     fail (printf "modify_private_config.toml: malformed or duplicate managed %s markers" $b.name) -}}
+{{-   end -}}
+{{- end -}}
+{{- range $b := $blocks -}}
+{{-   $start := printf "# BEGIN chezmoi-managed Codex %s" $b.name -}}
+{{-   $end := printf "# END chezmoi-managed Codex %s" $b.name -}}
+{{-   $block := printf "%s\n%s\n%s\n" $start $b.body $end -}}
+{{-   $out := $block -}}
+{{-   if eq (regexFindAll (regexQuoteMeta $start) $cur -1 | len) 1 -}}
+{{- /* \r? so a CRLF file (Windows editor, autocrlf) still matches without rewriting its other lines. */ -}}
+{{-     $pattern := printf `(?ms)^%s\r?\n.*?^%s(?:\r?\n|$)` (regexQuoteMeta $start) (regexQuoteMeta $end) -}}
+{{-     if not (regexMatch $pattern $cur) -}}
+{{-       fail (printf "modify_private_config.toml: could not locate the managed %s block" $b.name) -}}
+{{-     end -}}
+{{- /* Literal replacement: the block must not undergo $-expansion. */ -}}
+{{-     $out = regexReplaceAllLiteral $pattern $cur $block -}}
+{{-   else if ne (trim $cur) "" -}}
+{{- /* Walk the parsed config down $b.path; any miss means the key is not configured. */ -}}
+{{-     $node := fromToml $cur -}}
+{{-     $found := true -}}
+{{-     range $key := $b.path -}}
+{{-       if $found -}}
+{{-         if and (kindIs "map" $node) (hasKey $node $key) -}}
+{{-           $node = index $node $key -}}
+{{-         else -}}
+{{-           $found = false -}}
+{{-         end -}}
+{{-       end -}}
+{{-     end -}}
+{{-     if $found -}}
+{{-       fail (printf "modify_private_config.toml: unmanaged %s configuration already exists; migrate it before applying" (join "." $b.path)) -}}
+{{-     end -}}
+{{-     $out = printf "%s\n\n%s" (regexReplaceAll `\s+\z` $cur "") $block -}}
+{{-   end -}}
+{{- /* Invalid output aborts here, before anything is written. */ -}}
+{{-   $_ := fromToml $out -}}
+{{-   $cur = $out -}}
+{{- end -}}
+{{- $cur -}}

@@ -1,0 +1,9 @@
+# Not a package: declares the environment `uv run pytest` tests the hooks and
+# scripts in. Listed in .chezmoiignore so it is never deployed to ~.
+[project]
+name = "dotfiles"
+version = "0"
+requires-python = ">=3.15"
+
+[dependency-groups]
+dev = ["pytest>=9.1.1"]

@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    # Windows runners default to pwsh; the steps below are POSIX sh/bash.
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install unzip
+        # The chezmoi installer unpacks the Windows zip with unzip, which the
+        # runner image's Git Bash no longer ships.
+        if: runner.os == 'Windows'
+        run: |
+          winget install --exact --id GnuWin32.UnZip --silent --disable-interactivity \
+            --accept-package-agreements --accept-source-agreements
+          echo 'C:\Program Files (x86)\GnuWin32\bin' >> "${GITHUB_PATH}"
+
+      - name: Install chezmoi
+        run: |
+          sh -c "$(curl -fsSL https://get.chezmoi.io)" -- -b "${RUNNER_TEMP}/bin"
+          echo "${RUNNER_TEMP}/bin" >> "${GITHUB_PATH}"
+
+      - name: chezmoi init
+        # The runner has no TTY to answer the email prompt.
+        run: chezmoi init --source="${GITHUB_WORKSPACE}" --promptString "Git email=ci@example.com"
+
+      - name: chezmoi apply --dry-run
+        run: chezmoi apply --dry-run --verbose --source="${GITHUB_WORKSPACE}"
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+
+      - name: pytest
+        # Run even when the dry run fails, so one red step doesn't hide the other.
+        if: ${{ !cancelled() }}
+        env:
+          # Installs every declared program for real on this runner.
+          DOTFILES_LIVE_INSTALL: "1"
+          # The gh-extension source needs an authenticated gh.
+          GH_TOKEN: ${{ github.token }}
+        run: uv run --locked pytest -rs tests
+

@@ -1,0 +1,10 @@
+AGENTS.md
+README.md
+tests/
+software/
+docs/
+install.sh
+renovate.json5
+**/__pycache__
+pyproject.toml
+uv.lock

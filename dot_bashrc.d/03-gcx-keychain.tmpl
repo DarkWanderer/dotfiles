@@ -1,0 +1,4 @@
+{{- if and (eq .chezmoi.os "linux") (.chezmoi.kernel.osrelease | lower | contains "microsoft") -}}
+# WSL has no D-Bus Secret Service daemon, so gcx cannot reach the OS keychain.
+export GCX_KEYCHAIN=off
+{{ end -}}

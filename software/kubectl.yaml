@@ -1,0 +1,6 @@
+name: kubectl
+dnf: kubectl
+# Not in Debian or Ubuntu repos; Ubuntu ships it as a classic snap.
+snap: kubectl
+brew: kubernetes-cli
+winget: Kubernetes.kubectl

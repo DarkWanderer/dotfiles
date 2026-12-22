@@ -1,0 +1,11 @@
+name: buf
+# renovate: datasource=github-releases depName=bufbuild/buf extractVersion=^v(?<version>.*)$
+version: "1.76.0"
+brew: buf
+winget: bufbuild.buf
+github:
+  repo: bufbuild/buf
+  assets:
+    linux-amd64: buf-Linux-x86_64
+  bin: buf
+go: github.com/bufbuild/buf/cmd/buf

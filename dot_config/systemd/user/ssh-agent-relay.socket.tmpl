@@ -1,0 +1,13 @@
+{{- if and (eq .chezmoi.os "linux") (.chezmoi.kernel.osrelease | lower | contains "microsoft") -}}
+[Unit]
+Description=SSH agent relay socket
+
+[Socket]
+ListenStream=%t/ssh-agent.sock
+SocketMode=0600
+DirectoryMode=0700
+Accept=True
+
+[Install]
+WantedBy=sockets.target
+{{ end -}}

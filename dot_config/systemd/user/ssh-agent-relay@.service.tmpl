@@ -1,0 +1,12 @@
+{{- if and (eq .chezmoi.os "linux") (.chezmoi.kernel.osrelease | lower | contains "microsoft") -}}
+[Unit]
+Description=SSH agent relay service
+Requires=ssh-agent-relay.socket
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/npiperelay.exe -ei -s -v //./pipe/openssh-ssh-agent
+StandardInput=socket
+StandardOutput=socket
+StandardError=journal
+{{ end -}}

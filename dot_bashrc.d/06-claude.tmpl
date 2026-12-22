@@ -1,0 +1,7 @@
+# Claude Code environment
+export CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1
+{{- if ne .chezmoi.os "windows" }}
+# Claude Code defaults to /tmp; keep its temp files under ~/.claude instead
+export CLAUDE_CODE_TMPDIR="$HOME/.claude/tmp"
+[ -d "$CLAUDE_CODE_TMPDIR" ] || mkdir -p "$CLAUDE_CODE_TMPDIR"
+{{- end }}

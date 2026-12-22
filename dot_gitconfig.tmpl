@@ -1,0 +1,73 @@
+[user]
+  name = {{ template "git-user-name" . }}
+  email = {{ template "git-user-email" . }}
+
+[branch]
+  autoSetupRebase = always
+
+[commit]
+  gpgsign = true
+
+[core]
+  autocrlf = input
+  excludesfile = ~/.gitignore
+  pager = cat
+
+[include]
+  path = ~/local.gitconfig
+
+[gpg]
+  format = ssh
+
+[gpg "ssh"]
+  defaultKeyCommand = ssh-add -L
+  allowedSignersFile = ~/.ssh/git-allowed-signers
+
+[filter "lfs"]
+  clean = git-lfs clean -- %f
+  smudge = git-lfs smudge -- %f
+  process = git-lfs filter-process
+  required = true
+
+[fetch]
+  prune = true
+
+[merge]
+  autoStash = true
+
+[pull]
+  autoStash = true
+  rebase = true
+
+[push]
+  followTags = true
+  default = simple
+  autoSetupRemote = true
+
+[rebase]
+  autoStash = true
+
+[advice]
+  skippedCherryPicks = false
+  detachedHead = false
+
+[difftool]
+  prompt = true
+
+[mergetool]
+  hideResolved = true
+  writeToTemp = true
+
+[alias]
+  main = !git checkout main && git pull --ff-only
+
+{{- if and (eq .chezmoi.os "linux") (.chezmoi.kernel.osrelease | lower | contains "microsoft") }}
+
+[credential "https://github.com"]
+  helper =
+  helper = !gh auth git-credential
+
+[credential "https://gist.github.com"]
+  helper =
+  helper = !gh auth git-credential
+{{- end }}

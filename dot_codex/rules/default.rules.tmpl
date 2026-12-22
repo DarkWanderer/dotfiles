@@ -1,0 +1,21 @@
+{{- /* Derived from dot_claude/settings.json so the Claude permission list
+       stays the single source of truth. Only plain `Bash(cmd:*)` entries map
+       to Codex prefix rules; env-prefixed (FOO=bar cmd) and path-scoped
+       (tee /tmp/*) entries have no prefix_rule equivalent and are skipped. */ -}}
+{{- $perms := (include "dot_claude/settings.json" | fromJson).permissions -}}
+{{- $sections := list -}}
+{{- range $group := list (list "allow" "allow") (list "deny" "forbidden") (list "ask" "prompt") -}}
+{{- $rules := list -}}
+{{- range $entry := index $perms (index $group 0) -}}
+{{- if and (hasPrefix "Bash(" $entry) (hasSuffix ":*)" $entry) -}}
+{{- $cmd := $entry | trimPrefix "Bash(" | trimSuffix ":*)" -}}
+{{- if not (contains "=" $cmd) -}}
+{{- $quoted := list -}}
+{{- range $word := splitList " " $cmd -}}{{- $quoted = append $quoted (printf "%q" $word) -}}{{- end -}}
+{{- $rules = append $rules (printf "prefix_rule(pattern=[%s], decision=%q)" (join ", " $quoted) (index $group 1)) -}}
+{{- end -}}
+{{- end -}}
+{{- end -}}
+{{- if $rules -}}{{- $sections = append $sections (join "\n" $rules) -}}{{- end -}}
+{{- end -}}
+{{ join "\n\n" $sections }}
