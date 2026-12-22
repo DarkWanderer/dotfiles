@@ -15,7 +15,7 @@ Read `docs/intent/` first if present, then the relevant architecture docs and co
 - Check existing platform, library and repository capabilities before proposing custom machinery. Compare viable alternatives against the same constraints, including keeping the current approach when reasonable.
 - Recommend an option with its trade-offs. Explain every added component and consequential limit. Distinguish accepted limitations from unmet requirements.
 - Identify assumptions that could change the recommendation and how to test them. Describe scenarios or measurements that would verify the design. For large changes, outline a useful first increment.
-- Put consequential unresolved choices to the user as numbered options with context and a recommendation. Keep optional features separate and make departures from the user's proposal explicit.
+- Put consequential unresolved choices to the user as numbered options with context and a recommendation. Keep optional features separate and make departures from the user's proposal explicit. Do not add features, weaken guarantees or settle open questions silently.
 
 For reviews, lead with the most consequential findings, explaining the failure or cost and a concrete improvement. Look for components and responsibilities that can be removed.
 
