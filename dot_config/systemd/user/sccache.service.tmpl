@@ -1,0 +1,22 @@
+{{- if eq .chezmoi.os "linux" -}}
+[Unit]
+Description=sccache compilation cache server
+# Skip rather than crash-loop on hosts where the install did not happen.
+ConditionFileIsExecutable=%h/.local/bin/sccache
+
+[Service]
+Environment=SCCACHE_START_SERVER=1
+Environment=SCCACHE_NO_DAEMON=1
+Environment=SCCACHE_IDLE_TIMEOUT=0
+# User units do not inherit the shell environment.
+Environment=SCCACHE_CACHE_SIZE={{ .sccache.cacheSize }}
+Environment=SCCACHE_DIR=%h/{{ .sccache.cacheDir }}
+ExecStart=%h/.local/bin/sccache
+# A server auto-spawned by a client may hold the port; the delay keeps retries
+# under systemd's start limit until that server exits.
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=default.target
+{{ end -}}

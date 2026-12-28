@@ -1,0 +1,11 @@
+{{- if ne .chezmoi.os "windows" -}}
+# Read by a server the client spawns itself (always the case on macOS); the
+# systemd unit sets its own copies.
+export SCCACHE_CACHE_SIZE={{ .sccache.cacheSize }}
+export SCCACHE_DIR="$HOME/{{ .sccache.cacheDir }}"
+# cargo fails outright when RUSTC_WRAPPER names a missing binary, so set it only
+# once sccache is installed.
+if command -v sccache >/dev/null 2>&1; then
+  export RUSTC_WRAPPER=sccache
+fi
+{{ end -}}

@@ -45,6 +45,7 @@ go: github.com/owner/tool/cmd/tool
 ```
 
 - `{version}` in `tag` and asset names expands to the pinned version, or for `latest` to the release tag with the `tag` prefix and suffix removed.
+- `{asset}` in a `bin` path expands to the asset name without its archive suffix, for archives that nest everything in a directory of that name.
 - Assets ending in `.tar.gz`, `.tgz`, `.tar.xz`, `.tar.bz2`, `.tar.zst`, `.tzst` or `.zip` are unpacked; anything else is the binary itself and needs a single `bin`. `.tar.zst` needs Python 3.14+ or the `zstd` tool.
 - `go` builds `<module>@v<version>`, so it requires a pinned version.
 - Only list package names checked against the repository: name lookups cannot tell a different program with the same name apart (Debian's `beads` is a gel-image tool).

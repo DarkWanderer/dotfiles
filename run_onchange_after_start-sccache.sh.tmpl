@@ -1,0 +1,18 @@
+{{- if eq .chezmoi.os "linux" -}}
+#!/bin/sh
+set -eu
+# Named to sort after install-software.py, which installs the binary.
+# The hashes rerun this script when the unit or the pinned version changes. The
+# unit is hashed as rendered, since its cache settings come from .chezmoidata.yaml.
+# unit: {{ includeTemplate "dot_config/systemd/user/sccache.service.tmpl" . | sha256sum }}
+# manifest: {{ include "software/sccache.yaml" | sha256sum }}
+
+command -v systemctl >/dev/null 2>&1 || exit 0
+# Containers and CI can have systemctl but no user manager to talk to.
+systemctl --user show-environment >/dev/null 2>&1 || exit 0
+
+systemctl --user daemon-reload
+systemctl --user enable sccache.service
+# restart, not enable --now: a running server keeps its old environment and binary.
+systemctl --user restart sccache.service
+{{ end -}}

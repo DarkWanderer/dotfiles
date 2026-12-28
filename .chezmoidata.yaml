@@ -1,0 +1,7 @@
+# Shared by the shell snippet and the systemd unit, so a server started by
+# either one uses the same cache.
+sccache:
+  # sccache reads G as GiB and refuses to start on "50GB" or "50GiB".
+  cacheSize: 50G
+  # Relative to the home directory. Pinned because the default differs per OS.
+  cacheDir: .cache/sccache

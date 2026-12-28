@@ -453,6 +453,34 @@ def test_github_zip_member(env):
     assert bin_path(env, "tool.exe").read_bytes() == b"pe"
 
 
+@pytest.mark.parametrize(
+    ("version", "asset", "url_asset"),
+    [
+        ("1.2.3", "tool-v{version}-x86_64.tar.gz", "tool-v1.2.3-x86_64.tar.gz"),
+        ("latest", "tool-v{version}-x86_64.tgz", "tool-v1.2.3-x86_64.tgz"),
+    ],
+)
+def test_github_member_under_directory_named_after_asset(
+    env, version, asset, url_asset
+):
+    m = manifest(
+        version=version,
+        github={
+            "repo": "owner/tool",
+            "assets": {"linux-amd64": asset},
+            "bin": {"tool": "{asset}/tool"},
+        },
+    )
+    env.latest = {"owner/tool": "v1.2.3"}
+    env.assets = {
+        f"https://github.com/owner/tool/releases/download/v1.2.3/{url_asset}": tar_gz(
+            {"tool-v1.2.3-x86_64/tool": b"binary"}
+        )
+    }
+    assert inst.install_program(m, env, None) is not None
+    assert bin_path(env, "tool").read_bytes() == b"binary"
+
+
 def test_github_missing_member_fails(env):
     env.assets = {TOOL_URL: tar_gz({"other": b"x"})}
     assert inst.install_program(manifest(), env, None) is None

@@ -26,6 +26,7 @@ uv run pytest tests   # Run the hook and template tests (CI runs them with --loc
 - `.chezmoi.toml.tmpl` → generates `~/.config/chezmoi/chezmoi.toml` via `chezmoi init` (not `apply`)
 - `.chezmoiremove` → targets chezmoi deletes from ~ on apply
 - `.chezmoitemplates/` → shared template snippets used via `template`/`include`
+- `.chezmoidata.yaml` → values shared by several templates (e.g. `{{ .sccache.cacheSize }}`)
 
 ## Templating
 

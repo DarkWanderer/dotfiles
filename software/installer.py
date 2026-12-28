@@ -65,11 +65,19 @@ def archive_kind(asset: str) -> str:
     )
 
 
+def archive_stem(asset: str) -> str:
+    return next(
+        (asset.removesuffix(s) for s in ARCHIVE_SUFFIXES if asset.endswith(s)), asset
+    )
+
+
 @dataclass(frozen=True)
 class GitHub:
     repo: str
     assets: dict[str, str]
-    # Command name -> path of the binary inside the archive (unused for raw assets).
+    # Command name -> path of the binary inside the archive (unused for raw
+    # assets). `{asset}` in a path expands to the asset name without its archive
+    # suffix, since some archives nest everything in a directory of that name.
     bin: dict[str, str]
     tag: str = "v{version}"
     # Unpack the whole archive into ~/.local/share/<name> and symlink `bin` into
@@ -713,6 +721,10 @@ class GitHubCandidate:
         asset = self.asset_template.format(version=self.github.version_from_tag(tag))
         url = f"https://github.com/{self.github.repo}/releases/download/{tag}/{asset}"
         kind = archive_kind(asset)
+        bins = {
+            command: member.format(asset=archive_stem(asset))
+            for command, member in platform_bins(self.github, self.env).items()
+        }
         bin_dir = local_dir(self.env, "bin")
         with tempfile.TemporaryDirectory(prefix="dotfiles-install-") as tmp:
             scratch = Path(tmp)
@@ -720,7 +732,7 @@ class GitHubCandidate:
             print(f"  downloading {url}", file=sys.stderr, flush=True)
             self.env.download(url, archive)
             try:
-                files = self._place(archive, kind, scratch, bin_dir)
+                files = self._place(archive, kind, scratch, bin_dir, bins)
             except (tarfile.TarError, zipfile.BadZipFile, OSError) as e:
                 raise InstallError(f"unpack {asset}: {e}") from e
         return Record(
@@ -728,9 +740,13 @@ class GitHubCandidate:
         )
 
     def _place(
-        self, archive: Path, kind: str, scratch: Path, bin_dir: Path
+        self,
+        archive: Path,
+        kind: str,
+        scratch: Path,
+        bin_dir: Path,
+        bins: dict[str, str],
     ) -> list[Path]:
-        bins = platform_bins(self.github, self.env)
         if kind == "raw":
             (command,) = bins
             target = bin_dir / command
