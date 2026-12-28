@@ -41,7 +41,10 @@ def test_fixture_permissions_render_expected_rules(tmp_path):
                 "Bash(tee /tmp/*)",  # path-scoped -> skipped
                 "Edit(*)",  # non-Bash -> skipped
             ],
-            "deny": ["Bash(sudo:*)"],
+            "deny": [
+                "Bash(docker * --privileged*)",  # mid-pattern wildcard -> skipped
+                "Bash(sudo:*)",
+            ],
             "ask": ["Bash(buf push:*)"],
         }
     }
@@ -69,3 +72,5 @@ def test_real_repo_source_renders_expected_and_excludes_skipped():
     assert 'prefix_rule(pattern=["sudo"], decision="forbidden")' in output
     assert "RUST_BACKTRACE" not in output
     assert "tee" not in output
+    # Codex rules match command prefixes only, so a flag deny can't be expressed
+    assert "--privileged" not in output

@@ -3,6 +3,27 @@
   "alwaysThinkingEnabled": true,
   "autoCompactEnabled": true,
   "autoContinueAtUsageLimit": true,
+  "autoMode": {
+    "allow": [
+      "$defaults",
+      "Bash(kubectl get:*)",
+      "Bash(kubectl logs:*)",
+      "Bash(kubectl describe:*)"
+    ],
+    "environment": [
+      "### Org-wide",
+      "**Source control**: GitHub",
+      "**Default / protected branches**: `main`",
+      "**Sensitive remote targets**: any namespace, host or container whose name has prod or production as a whole word or segment",
+      "**Protected IaC scopes**: IAM, RBAC, networking, quota and node pools; anything named prod/production",
+      "### User-specific",
+      "**Org-specific CLIs**: kubectl (against local kind clusters)"
+    ],
+    "soft_deny": [
+      "$defaults",
+      "Bash(kubectl delete:*)"
+    ]
+  },
   "autoUpdatesChannel": "latest",
   "editorMode": "normal",
   "enabledPlugins": {
@@ -86,6 +107,7 @@
     ]
   },
   "inputNeededNotifEnabled": true,
+  "model": "fable",
   "modelSettings": {
     "claude-fable-5": {
       "effortLevel": "medium"
@@ -187,6 +209,7 @@
     ],
     "defaultMode": "auto",
     "deny": [
+      "Bash(docker * --privileged*)",
       "Bash(gcloud auth application-default print-access-token:*)",
       "Bash(gcloud auth print-access-token:*)",
       "Bash(reboot:*)",

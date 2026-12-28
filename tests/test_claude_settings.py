@@ -31,6 +31,27 @@ def test_remote_control_enabled_for_all_sessions():
     assert settings.get("remoteControlAtStartup") is True
 
 
+def test_privileged_docker_containers_are_denied():
+    settings = json.loads(CLAUDE_SETTINGS.read_text())
+
+    # A privileged systemd container wiped the WSL host's binfmt_misc table
+    assert "Bash(docker * --privileged*)" in settings["permissions"]["deny"]
+
+
+def test_default_model_is_fable():
+    settings = json.loads(CLAUDE_SETTINGS.read_text())
+
+    assert settings.get("model") == "fable"
+
+
+def test_auto_mode_extends_default_rules():
+    auto_mode = json.loads(CLAUDE_SETTINGS.read_text())["autoMode"]
+
+    # Without "$defaults" a list replaces the built-in rules instead of extending them
+    assert auto_mode["allow"][0] == "$defaults"
+    assert {"$defaults", "Bash(kubectl delete:*)"} <= set(auto_mode["soft_deny"])
+
+
 def test_docs_lint_runs_after_edit_and_write():
     assert matchers("PostToolUse", "docs-lint.py") == ["Edit|Write"]
 
