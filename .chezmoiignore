@@ -8,3 +8,4 @@ renovate.json5
 **/__pycache__
 pyproject.toml
 uv.lock
+.claude/skills/*/evals

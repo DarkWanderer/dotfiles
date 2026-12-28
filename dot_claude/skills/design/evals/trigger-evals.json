@@ -1,0 +1,82 @@
+[
+  {
+    "query": "Help me design a volunteer rota web app with a background worker. Volunteers set recurring preferences with priorities and get scheduled 4 weeks ahead. Key limitation: we must not store anything about a person except an opaque id and free/busy times",
+    "should_trigger": true
+  },
+  {
+    "query": "Can you look over the .proto schema in proto/telemetry/v1 and tell me what you would change? One sensor per reading, several sensors are separate series. Leave the server code alone, this is about the schema",
+    "should_trigger": true
+  },
+  {
+    "query": "idea: pick the cheapest region for the nightly batch jobs automatically - take a list of regions, compare prices, check capacity, send the jobs there. Is that a good idea?",
+    "should_trigger": true
+  },
+  {
+    "query": "how would we put a public read-only API in front of the museum catalogue database, running permanently in the cloud? what's involved?",
+    "should_trigger": true
+  },
+  {
+    "query": "We have a shared staging environment now. I keep wondering whether production plus a preview per PR would serve us better. Compare the two for me",
+    "should_trigger": true
+  },
+  {
+    "query": "The plant database needs change history. One approach I found: copy the old row to a history table, link the copy to the current row, then update the current one. Would that hold up?",
+    "should_trigger": true
+  },
+  {
+    "query": "The services in our .proto files need a rethink, and \"Sink\" is a poor name. What callers need: upload a recording, see the trend for one microphone, see combined trends for a whole site",
+    "should_trigger": true
+  },
+  {
+    "query": "I want to move the shared editor settings and scripts out of this repo into a public one that others can install. Is it feasible, what could go wrong, and how would you go about it?",
+    "should_trigger": true
+  },
+  {
+    "query": "Look at how the ticketing service and the seat map service split responsibilities. We open two more venues in June. Can the current architecture carry that or does it have to change?",
+    "should_trigger": true
+  },
+  {
+    "query": "the rule engine has three hardcoded rules, and I may want to add \"quiet hours\" and \"group discount\". what would a more extensible structure look like?",
+    "should_trigger": true
+  },
+  {
+    "query": "Build the snapshot store on top of object storage now. The design is in docs/architecture/snapshots.md, follow it and have the result reviewed carefully",
+    "should_trigger": false
+  },
+  {
+    "query": "Fix issue 214 as described below and raise a PR. Spec: read the export in chunks of 1 MB, keep the file format, add a test with a slow consumer that checks memory stays bounded",
+    "should_trigger": false
+  },
+  {
+    "query": "src/export.rs has grown too big. Move each exporter into its own file under src/export/, no behaviour changes",
+    "should_trigger": false
+  },
+  {
+    "query": "We have seven CI workflow files with a lot of copy-paste. Merge them into a build workflow and a release workflow that reuses it",
+    "should_trigger": false
+  },
+  {
+    "query": "Finish the implementation of the quadtree in src/spatial/ and switch the collision check to it to improve performance",
+    "should_trigger": false
+  },
+  {
+    "query": "Create a new Ansible role \"chess-server\" that deploys a game server in Docker under the existing games user. Start from the upstream Dockerfile but bake the server into the image. It also needs a systemd user unit and an open firewall port",
+    "should_trigger": false
+  },
+  {
+    "query": "Add jq to the installed tools, and allow git fetch by default in the permission settings",
+    "should_trigger": false
+  },
+  {
+    "query": "The architecture docs are out of date: docs/architecture/import.md still describes the CSV importer we removed. Update it to match the code and fix the links in docs/README.md",
+    "should_trigger": false
+  },
+  {
+    "query": "Review the diff on this branch before I merge it, the API handlers in src/api/ changed quite a bit. Look for bugs and missing tests",
+    "should_trigger": false
+  },
+  {
+    "query": "The design for the import queue is approved. Add the migration for the new jobs table and the POST /imports endpoint exactly as described in the doc, with tests",
+    "should_trigger": false
+  }
+]
